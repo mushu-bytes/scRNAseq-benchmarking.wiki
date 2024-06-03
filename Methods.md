@@ -2,7 +2,7 @@
 
 This workflow is meant to host the developmental code for testing different combinations of normalization and integration methods. The code hosted in this repository is packaged into a snakemake pipeline at https://github.com/mushu-bytes/scelect.
 
-This section will first give an overview of the filestructure of the repo, and then will describe each section in-depth.
+This section will first give an overview of the filestructure of the repo, and then will describe each stage of the pipeline in-depth. In each section regarding a particular stage of the pipeline, both an overview of the functionality and shortcomings of the stage will be given.  
 
 # Overview of Filestructure
 
@@ -10,7 +10,16 @@ In the directory Rscripts, scelect_seurat.R is an rscript for reading in data fr
 
 In the directory scprocessing, we have developed a python package that executes a grid search on combinations of normalization and integration methods. Each stage of a single-cell preprocessing workflow (Quality Control, Normalization, Integration) inherits from the class PipelineStep, which are then encapsulated into the class Pipeline. By adding particular "steps" into the pipeline workflow, the pipeline object can execute each preprocessing step, stored in (scprocessing/QC.py, scprocessing/Normalization.py, scprocessing/Integration.py). The class SelectPipeline is responsible for taking in lists of Quality Control, Normalization, and Integration methods, as functions or function names available in scanpy as strings, and iterating over every single combination. After integration, the integrated data is clustered and the quality of clusters is used to evaluate the integration method. Metrics are available in scprocessing/metrics.py.
 
+# Quality Control
+
+## Implementation
+
+In scprocessing/QC.py, 
+
+
 # Normalization
+
+## Implementation
 
 Given a list of anndata objects, this class (scprocessing/Normalization.py) will normalize each dataset individually. The constructor for the class requires a method, which can either be a string or a function. The string must be a name for a function in the scanpy library that is able to normalize single cell data. So far, the following normalization methods are available:
 
@@ -18,7 +27,11 @@ Given a list of anndata objects, this class (scprocessing/Normalization.py) will
 2. seurat
 3. weinreb17
 
-If the user would like to 
+If the user would like to pass in their own normalization method, the method must adhere to scanpy structure, since the class assumes that the function will be able to be called / run as a scanpy normalization method.
+
+## Shortcomings
+
+Unfortunately, this class does not have many normalization methods available. In order to address this, we included the option of providing a user defined function, however not much guidance / framework is given to do that. However, as long as it adheres to scanpy style, it should still remain functional, as our pipeline is currently build upon the scanpy libraries. 
 
 
 
