@@ -1,1 +1,1 @@
-test
+how to use this tool
