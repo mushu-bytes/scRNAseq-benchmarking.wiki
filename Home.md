@@ -1,3 +1,7 @@
 Welcome to the scRNAseq-benchmarking wiki!
 
-This project is a product of collaboration between California Polytechnic State University Bioinformatics students and Nationwide Children's Hospital Institute of Genomic Medicine. Our team of students pursuing the Bioinformatics minor at California Polytechnic State University were partnered with NCH IGM to provide solutions to real-world problems in the field bioinformatics.
+This project is a product of collaboration between California Polytechnic State University Bioinformatics students and Nationwide Children's Hospital Institute of Genomic Medicine. 
+
+Our team of undergraduate Biological Sciences and Computer Science students was presented with the opportunity to work with Nationwide through enrollment in the Bioinformatics Minor Capstone. This course aims to provide students with bioinformatics experience through pairing small teams of student with external clients to solve real-world problems in the field of bioinformatics. 
+
+We embraced the challenge of evaluating various single-cell normalization and integration methods having no prior experience working with single-cell sequence data. With the support of Nationwide and our capstone advisors, we produced a pipeline to evaluate multiple normalization and integration methods, allowing the user to compare various processing options to find the "best case" combination of methods for their input data. Our team is grateful for the opportunity to have gained experience in such a cutting-edge field, for the collaboration and guidance of Nationwide Children's Hospital Institute of Genomic Medicine, and for our capstone advisors' support.
