@@ -102,10 +102,10 @@ The search method of Select Pipeline works as follows:
     - normalization is applied
         - for integrate_method in integration:
             - for resolution in resolution_range:
-                integration is applied
-            Based on the key metric selected, the resolution is selected
-            Using the best resolution, integration is conducted and the resulting anndata object/clusters are evaluated.
-- the best integrated anndata object, a report containing all of the selected metrics, and a pipeline with the steps selected will be returned. 
+                -integration is applied
+            -Based on the key metric selected, the resolution is selected
+            -Using the best resolution, integration is conducted and the resulting anndata object/clusters are evaluated.
+- the best integrated anndata object, a report containing all of the selected metrics, and a pipeline object with the steps selected is returned. 
 
 The report generated will consist of all of the selected metrics, runtime, and the number of clusters.
 
