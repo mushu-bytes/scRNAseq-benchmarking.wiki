@@ -4,7 +4,7 @@ This workflow is meant to host the developmental code for testing different comb
 
 This section will first give an overview of the filestructure of the repo, and then will describe each stage of the pipeline in-depth. In each section regarding a particular stage of the pipeline, both an overview of the functionality and shortcomings of the stage will be given.  
 
-# Overview of Filestructure
+# Overview of File Structure
 
 In the directory Rscripts, scelect_seurat.R is an rscript for reading in data from disk and applying sctransform with both CCA and RPCA. The silhouette scores are calculated and later plotted. The method with the best silhouette score (CCA or RPCA) is then wrote to disk.
 
@@ -14,18 +14,21 @@ In the directory scprocessing, we have developed a python package that executes 
 
 ## Implementation
 
-In scprocessing/QC.py, 
+In scprocessing/QC.py, there is a brief skeleton of a Quality Control function that runs quality control metrics and performs doublet filtering. Given a list of anndata objects, the QC class would perform quality control on each dataset individually and return a list of anndata objects. 
 
+## Shortcomings
+
+Originally, our team thought that we could implement a QC step similarly to a Normalization and Integration Step. However, performing Quality Control is incredibly case dependent, moreso than choosing a normalization and integration method, so we believed that tailoring a general QC function might be infeasible, so we left it under development. 
 
 # Normalization
 
 ## Implementation
 
-Given a list of anndata objects, this class (scprocessing/Normalization.py) will normalize each dataset individually. The constructor for the class requires a method, which can either be a string or a function. The string must be a name for a function in the scanpy library that is able to normalize single cell data. So far, the following normalization methods are available:
+Given a list of anndata objects, this class (scprocessing/Normalization.py) will normalize each dataset individually, and return a list of normalized anndata objects. The constructor for the class requires a method, which can either be a string or a function. The string must be a name for a function in the scanpy library that is able to normalize single cell data. So far, the following normalization methods are available:
 
-1. zheng17
-2. seurat
-3. weinreb17
+1. zheng17 (https://scanpy.readthedocs.io/en/stable/api/generated/scanpy.pp.recipe_zheng17.html)
+2. seurat (an older version of normalization, not sctransform) (https://scanpy.readthedocs.io/en/stable/api/generated/scanpy.pp.recipe_seurat.html)
+3. weinreb17 (https://scanpy.readthedocs.io/en/stable/api/generated/scanpy.pp.recipe_weinreb17.html)
 
 If the user would like to pass in their own normalization method, the method must adhere to scanpy structure, since the class assumes that the function will be able to be called / run as a scanpy normalization method.
 
@@ -33,6 +36,48 @@ If the user would like to pass in their own normalization method, the method mus
 
 Unfortunately, this class does not have many normalization methods available. In order to address this, we included the option of providing a user defined function, however not much guidance / framework is given to do that. However, as long as it adheres to scanpy style, it should still remain functional, as our pipeline is currently build upon the scanpy libraries. 
 
+# Integration
+
+## Implementation
+
+Similarly to the Normalization class, the Integration class is also designed to accept custom integration methods that fit the mold of a scanpy function. In addition, upon initialization, the Integration class is also designed to accept a key (to integrate on) and a resolition (hyperparameter for clustering).
+
+Given a list of anndata objects, the following steps are executed:
+1. The list of anndata objects are concatenated into a single anndata object.
+2. PCA is run on the concatenated anndata object.
+3. The concatenated anndata object is integrated based on the key that was passed into the method.
+4. A nearest neighbor distance matrix is calculated based on the concatenated anndata object.
+5. UMAP is applied. 
+6. Leiden Clustering is run.
+7. UMAP plot is generated.
+
+Shortcomings:
+
+The largest shortcoming of the Integration class is the failure to separate the integration method from the clustering method, reducing the flexibility of the package and limiting the user's ability to better apply the workflow to their dataset. Similarly to the normalization class, not much structure / framework is given not tested in passing in a custom function. 
+
+# Pipeline Selection
+
+## Implementation
+
+The Pipeline Selection process, encapsulated in scprocessing/SelectPipeline.py, is the main class in the package. As parameters, the function requires:
+
+1. qc: specific qc steps (currently not developed).
+2. normalization: normalization steps/
 
 
+## Shortcomings
+
+In addition to cluster quality, cluster stability should also be experimented as a metric. Since it is very difficult to score the quality of a cluster, intermediate clustering metrics that measure cluster stability and robustness may be more reliable.
+
+# Metrics
+
+## Implementations
+
+## Shortcomings
+
+# Visualizations
+
+## Implementations
+
+## Shortcomings
 
