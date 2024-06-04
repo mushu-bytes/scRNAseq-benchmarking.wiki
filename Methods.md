@@ -6,8 +6,12 @@ This section will first give an overview of the filestructure of the repo, and t
 
 # Overview of File Structure
 
+## R scripts
 In the directory Rscripts, scelect_seurat.R is an rscript for reading in data from disk and applying sctransform with both CCA and RPCA. The silhouette scores are calculated and later plotted. The method with the best silhouette score (CCA or RPCA) is then wrote to disk.
 
+Originally, we wanted to somehow encapsulate the R scripts within python in order to run both Seurat methods and methods native to Scanpy in a singular python environment. However, building python wrappers around Seurat/R proved to be unreliable. In particular, it was difficult to predict how an anndata object loaded into memory would be converted into a Seurat object. This github issue from Theis lab also corroborates on our observations regarding the difficulty of in-memory interoperatibility between R and python while converting between anndata and Seurat objects: https://github.com/theislab/single-cell-tutorial/issues/98. As a result, we chose to to run our python and R code separately via Snakemake, which is further described in the snakemake repository https://github.com/mushu-bytes/scelect.
+
+## Python package
 In the directory scprocessing, we have developed a python package that executes a grid search on combinations of normalization and integration methods. Each stage of a single-cell preprocessing workflow (Quality Control, Normalization, Integration) inherits from the class PipelineStep, which are then encapsulated into the class Pipeline. By adding particular "steps" into the pipeline workflow, the pipeline object can execute each preprocessing step, stored in (scprocessing/QC.py, scprocessing/Normalization.py, scprocessing/Integration.py). The class SelectPipeline is responsible for taking in lists of Quality Control, Normalization, and Integration methods, as functions or function names available in scanpy as strings, and iterating over every single combination. After integration, the integrated data is clustered and the quality of clusters is used to evaluate the integration method. Metrics are available in scprocessing/metrics.py.
 
 # Quality Control
