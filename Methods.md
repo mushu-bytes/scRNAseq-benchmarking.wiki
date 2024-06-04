@@ -61,19 +61,38 @@ The largest shortcoming of the Integration class is the failure to separate the 
 
 The Pipeline Selection process, encapsulated in scprocessing/SelectPipeline.py, is the main class in the package. As parameters, the function requires:
 
-1. qc: specific qc steps (currently not developed).
-2. normalization: normalization steps/
+1. qc: a list of user selected qc steps (currently not developed).
+2. normalization: a list of user selected normalization steps.
+3. integration: a list of user selected integration steps.
+4. metrics: a list of user selected metrics.
+5. key: a string denoting the variable integrate on.
+6. resolution_range: a list representing the range of resolution values to iterate across.
+7. store_all_clusters: a boolean whether or not to store all the generated clusters in the SelectPipeline object.
 
+When searching across specified quality control, normalization, and integration steps, the following parameters are needed:
+1. data: a list of anndata objects.
+2. key_metric: a string denoting the metric used to determine the ultimate clustering selected. 
+
+The search method of Select Pipeline works as follows:
+
+- QC is applied (if any)
+- for norm_method in normalization:
+    - normalization is applied
+        - for integrate_method in integration:
+            - for resolution in resolution_range:
+                integration is applied
+            Based on the key metric selected, the resolution is selected
+            Using the best resolution, integration is conducted and the resulting anndata object/clusters are evaluated.
+- the best integrated anndata object, a report containing all of the selected metrics, and a pipeline with the steps selected will be returned. 
+
+The report generated will consist of all of the selected metrics, runtime, and the number of clusters.
+
+In addition, the most expressed genes of each cluster are also stored inside the SelectPipeline object. Moreover, if the store_all_clusters is set to true, all of the generated clusters (1 for each normalization and integration combo) will be returned.
 
 ## Shortcomings
 
-In addition to cluster quality, cluster stability should also be experimented as a metric. Since it is very difficult to score the quality of a cluster, intermediate clustering metrics that measure cluster stability and robustness may be more reliable.
+In addition to cluster quality, cluster stability should also be experimented as a metric. Since it is very difficult to score the quality of a cluster, intermediate clustering metrics that measure cluster stability and robustness may be more reliable. In addition, some of the parameters are poorly named. For example, the clusters in the SelectPipeline object doesn't hold clusters but anndata objects.
 
-# Metrics
-
-## Implementations
-
-## Shortcomings
 
 # Visualizations
 
