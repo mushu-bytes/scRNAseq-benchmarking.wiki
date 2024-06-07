@@ -1,1 +1,3 @@
-What were our main goals, and how did we meet them? How did we not meet them?
+Our main goals in this project were to create a pipeline that could effectively choose the best single-cell RNAseq integration and normalization methods for any dataset that runs through it. We also had the task of containerizing and transferring this pipeline to Nationwide Children's Hospital so they can utilize it anytime they need single-cell RNAseq data on any of their datasets. Our final goal was to publish our tool.
+
+Through our time working on the project, we never failed to meet the deadlines we set or our overall expectations, we have produced a quality pipeline and have found a plethora of example datasets to represent the results and how to use the pipeline. We have also met the goal of transferring the pipeline to Nationwide.
